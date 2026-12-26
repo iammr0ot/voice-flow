@@ -1,0 +1,38 @@
+{
+	"nodes":[
+		{"id":"k1","type":"text","text":"# RAW KNOWLEDGE\n\nOriginal source material.\n\n- ChatGPT conversations\n- Claude conversations\n- Research articles\n- PDFs\n- Technical documentation\n- Meeting notes\n\nLocation: raw/","x":0,"y":350,"width":330,"height":280,"color":"1"},
+		{"id":"k2","type":"text","text":"# SOURCE INGESTION\n\n- Import source material\n- Assign source IDs\n- Preserve originals\n- Record origin and date\n- Classify source type\n\nLocation: raw/inbox/","x":450,"y":350,"width":310,"height":260,"color":"5"},
+		{"id":"k3","type":"text","text":"# AI PROCESSING\n\n- Extract key information\n- Identify entities\n- Identify concepts\n- Extract decisions\n- Find relationships\n- Detect duplicate knowledge","x":900,"y":350,"width":310,"height":280,"color":"5"},
+		{"id":"k4","type":"text","text":"# VALIDATION\n\n- Check source evidence\n- Identify uncertainty\n- Detect conflicts\n- Flag unsupported claims\n- Request human review\n\nNever silently invent facts.","x":1350,"y":350,"width":310,"height":280,"color":"1"},
+		{"id":"k5","type":"text","text":"# LLM WIKI\n\nThe interconnected project knowledge base.\n\nLocation: wiki/\n\nContains verified and proposed knowledge with source references.","x":1800,"y":350,"width":340,"height":260,"color":"4"},
+		{"id":"k6","type":"text","text":"# CONCEPTS\n\n- Local-first architecture\n- Speech recognition\n- Contextual editing\n- Agent workflows\n- Voice productivity","x":1750,"y":0,"width":270,"height":200,"color":"4"},
+		{"id":"k7","type":"text","text":"# TECHNOLOGIES\n\n- Python\n- PySide6\n- Whisper\n- faster-whisper\n- Ollama\n- SQLite\n- Git","x":2100,"y":0,"width":270,"height":220,"color":"4"},
+		{"id":"k8","type":"text","text":"# ARCHITECTURE\n\n- System design\n- Application modules\n- AI pipeline\n- Command engine\n- Data architecture","x":2450,"y":0,"width":270,"height":220,"color":"4"},
+		{"id":"k9","type":"text","text":"# FEATURES & DECISIONS\n\n- Feature specifications\n- Roadmap\n- Architecture decisions\n- Implementation status\n- Future capabilities","x":2800,"y":0,"width":300,"height":230,"color":"4"},
+		{"id":"k10","type":"text","text":"# AI ASSISTANTS\n\nShared project knowledge for:\n\n- ChatGPT\n- Claude\n- Cursor\n- GitHub Copilot\n- Local Ollama models","x":2300,"y":500,"width":320,"height":260,"color":"2"},
+		{"id":"k11","type":"text","text":"# SHARED AGENT RULES\n\n- AGENTS.md\n- CLAUDE.md\n- CURSOR.md\n- COPILOT.md\n\nCommon engineering principles and project instructions.","x":2300,"y":900,"width":320,"height":240,"color":"5"},
+		{"id":"k12","type":"text","text":"# GENERATED OUTPUT\n\n- Architecture diagrams\n- Development plans\n- Technical reports\n- Documentation\n- Release notes\n\nLocation: output/","x":2850,"y":500,"width":320,"height":250,"color":"6"},
+		{"id":"k13","type":"text","text":"# HUMAN REVIEW\n\nApprove proposed knowledge changes.\n\nResolve conflicts.\n\nApprove architectural decisions.\n\nReview AI-generated modifications before committing.","x":1350,"y":900,"width":310,"height":250,"color":"3"},
+		{"id":"k14","type":"text","text":"# SOURCE INDEX\n\nEvery important knowledge claim should link to its original source.\n\nTrack source ID, origin, date, status and provenance.\n\nLocation: wiki/sources/","x":1800,"y":900,"width":330,"height":250,"color":"6"},
+		{"id":"k15","type":"text","text":"# GIT VERSION CONTROL\n\n- Track changes\n- Review AI edits\n- Restore previous versions\n- Collaborate safely\n- Preserve knowledge history","x":3300,"y":500,"width":300,"height":240,"color":"3"}
+	],
+	"edges":[
+		{"id":"ke1","fromNode":"k1","fromSide":"right","toNode":"k2","toSide":"left"},
+		{"id":"ke2","fromNode":"k2","fromSide":"right","toNode":"k3","toSide":"left"},
+		{"id":"ke3","fromNode":"k3","fromSide":"right","toNode":"k4","toSide":"left"},
+		{"id":"ke4","fromNode":"k4","fromSide":"right","toNode":"k5","toSide":"left"},
+		{"id":"ke5","fromNode":"k5","fromSide":"top","toNode":"k6","toSide":"bottom"},
+		{"id":"ke6","fromNode":"k5","fromSide":"top","toNode":"k7","toSide":"bottom"},
+		{"id":"ke7","fromNode":"k5","fromSide":"top","toNode":"k8","toSide":"bottom"},
+		{"id":"ke8","fromNode":"k5","fromSide":"top","toNode":"k9","toSide":"bottom"},
+		{"id":"ke9","fromNode":"k5","fromSide":"right","toNode":"k10","toSide":"left"},
+		{"id":"ke10","fromNode":"k10","fromSide":"bottom","toNode":"k11","toSide":"top"},
+		{"id":"ke11","fromNode":"k10","fromSide":"right","toNode":"k12","toSide":"left"},
+		{"id":"ke12","fromNode":"k4","fromSide":"bottom","toNode":"k13","toSide":"top"},
+		{"id":"ke13","fromNode":"k13","fromSide":"right","toNode":"k14","toSide":"left"},
+		{"id":"ke14","fromNode":"k14","fromSide":"top","toNode":"k5","toSide":"bottom"},
+		{"id":"ke15","fromNode":"k12","fromSide":"right","toNode":"k15","toSide":"left"},
+		{"id":"ke16","fromNode":"k15","fromSide":"top","toNode":"k5","toSide":"right"},
+		{"id":"ke17","fromNode":"k10","fromSide":"left","toNode":"k3","toSide":"right"}
+	]
+}

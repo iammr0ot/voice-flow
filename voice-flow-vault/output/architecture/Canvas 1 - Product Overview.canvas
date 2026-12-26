@@ -1,0 +1,27 @@
+{
+	"nodes":[
+		{"id":"p1","type":"text","text":"# VOICEFLOW\n\n**Your thoughts. Your words. Perfectly organized.**\n\nLocal-first AI-powered voice writing assistant.\n\nStatus: Planning | Version: 1.0","x":500,"y":0,"width":340,"height":180,"color":"5"},
+		{"id":"p2","type":"text","text":"# VISION\n\nTransform natural speech into polished, structured writing.\n\nEnable users to think aloud and create documents without worrying about typing or grammar.","x":0,"y":250,"width":280,"height":180,"color":"5"},
+		{"id":"p3","type":"text","text":"# PROBLEMS\n\n- Speech fillers: uh, hmm, um\n- Incorrect grammar\n- Poor punctuation\n- Accidental sentences\n- Manual editing\n- Disorganized thoughts","x":350,"y":250,"width":280,"height":200,"color":"1"},
+		{"id":"p4","type":"text","text":"# TARGET USERS\n\n- Students\n- Software developers\n- Writers\n- Researchers\n- Professionals\n- Voice-first productivity users","x":700,"y":250,"width":280,"height":200,"color":"4"},
+		{"id":"p5","type":"text","text":"# SOLUTION\n\nCombine speech recognition, local language models and intelligent document editing.\n\nA complete voice-first writing environment.","x":1050,"y":250,"width":300,"height":200,"color":"2"},
+		{"id":"p6","type":"text","text":"# INTELLIGENT DICTATION\n\n- Microphone input\n- Live transcription\n- Filler removal\n- Grammar correction\n- Automatic punctuation\n- Windows-wide text insertion","x":100,"y":600,"width":300,"height":230,"color":"4"},
+		{"id":"p7","type":"text","text":"# SMART DOCUMENT EDITING\n\n- Replace sentences\n- Delete paragraphs\n- Insert new content\n- Rewrite sections\n- Undo and redo\n- Voice-controlled formatting","x":500,"y":600,"width":300,"height":230,"color":"4"},
+		{"id":"p8","type":"text","text":"# AI WRITING ASSISTANT\n\n- Summarization\n- Organizing ideas\n- Creating outlines\n- Context-aware editing\n- Document questions\n- Custom writing styles","x":900,"y":600,"width":300,"height":230,"color":"4"},
+		{"id":"p9","type":"text","text":"# MVP ROADMAP\n\n1. Audio capture\n2. Whisper integration\n3. Grammar correction\n4. Windows global shortcut\n5. Notes editor\n6. Voice editing commands\n7. Persistence and undo/redo\n8. Public GitHub release","x":300,"y":1000,"width":340,"height":260,"color":"3"},
+		{"id":"p10","type":"text","text":"# FUTURE VISION\n\n- Cross-platform support\n- Plugin ecosystem\n- Multiple AI providers\n- Personal vocabulary\n- Advanced automation\n- Document search\n- Community extensions","x":800,"y":1000,"width":340,"height":240,"color":"6"}
+	],
+	"edges":[
+		{"id":"pe1","fromNode":"p1","fromSide":"bottom","toNode":"p2","toSide":"top"},
+		{"id":"pe2","fromNode":"p1","fromSide":"bottom","toNode":"p3","toSide":"top"},
+		{"id":"pe3","fromNode":"p1","fromSide":"bottom","toNode":"p4","toSide":"top"},
+		{"id":"pe4","fromNode":"p1","fromSide":"bottom","toNode":"p5","toSide":"top"},
+		{"id":"pe5","fromNode":"p2","fromSide":"bottom","toNode":"p6","toSide":"top"},
+		{"id":"pe6","fromNode":"p5","fromSide":"bottom","toNode":"p7","toSide":"top"},
+		{"id":"pe7","fromNode":"p5","fromSide":"bottom","toNode":"p8","toSide":"top"},
+		{"id":"pe8","fromNode":"p6","fromSide":"bottom","toNode":"p9","toSide":"top"},
+		{"id":"pe9","fromNode":"p7","fromSide":"bottom","toNode":"p9","toSide":"top"},
+		{"id":"pe10","fromNode":"p8","fromSide":"bottom","toNode":"p10","toSide":"top"},
+		{"id":"pe11","fromNode":"p9","fromSide":"right","toNode":"p10","toSide":"left"}
+	]
+}

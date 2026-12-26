@@ -1,0 +1,29 @@
+
+---
+type: adr
+id: ADR-004
+status: proposed
+---
+
+# ADR-004: Sequential GPU Scheduling
+
+## Context
+
+The target NVIDIA GPU has limited VRAM for simultaneous
+speech recognition and LLM inference.
+
+## Decision
+
+Use a model scheduler that initially prioritizes
+one GPU-intensive inference task at a time.
+
+## Benefits
+
+- Reduced VRAM contention.
+- Fewer out-of-memory failures.
+- Predictable model execution.
+
+## Future Evaluation
+
+Investigate simultaneous model residency and CPU/GPU
+hybrid execution after performance benchmarking.

@@ -1,0 +1,31 @@
+
+---
+type: adr
+id: ADR-003
+status: proposed
+---
+
+# ADR-003: Unified Application Core
+
+## Context
+
+VoiceFlow must support a dedicated editor and system-wide
+voice editing.
+
+## Decision
+
+Both experiences use one shared application core.
+
+The UI and external application adapters remain separate.
+
+## Benefits
+
+- Reusable functionality.
+- Consistent AI behavior.
+- Shared editing history where supported.
+- Easier maintenance.
+
+## Consequences
+
+External applications have different capabilities and
+cannot all support identical editing operations.
