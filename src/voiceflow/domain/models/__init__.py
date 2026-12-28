@@ -9,6 +9,7 @@ class Intent(str, Enum):
     REPLACE = "replace"
     DELETE = "delete"
     REWRITE = "rewrite"
+    MOVE = "move"
     FORMAT = "format"
     SUMMARIZE = "summarize"
     QUERY = "query"
@@ -20,6 +21,7 @@ class OperationType(str, Enum):
     INSERT = "insert"
     REPLACE = "replace"
     DELETE = "delete"
+    MOVE = "move"
     FORMAT = "format"
 
 
@@ -62,6 +64,10 @@ class EditingOperation:
     start_offset: int | None = None
     end_offset: int | None = None
     requires_confirmation: bool = True
+    document_id: str | None = None
+    target_revision: int | None = None
+    destination_offset: int | None = None
+    confidence: float = 1.0
 
     def __post_init__(self) -> None:
         if not self.operation_id.strip():
@@ -81,19 +87,21 @@ class CommandResult:
 
 
 @dataclass(frozen=True, slots=True)
-class ProcessingContext:
-    mode: str
-    target_application: str | None = None
-    document_id: str | None = None
-    selected_text: str | None = None
+class HistoryEntry:
+    seq: int
+    operation_type: str
+    before: str
+    after: str
+    undone: bool
+    created_at: str
 
 
 __all__ = [
     "CommandResult",
     "Document",
     "EditingOperation",
+    "HistoryEntry",
     "Intent",
     "OperationType",
-    "ProcessingContext",
     "Transcript",
 ]

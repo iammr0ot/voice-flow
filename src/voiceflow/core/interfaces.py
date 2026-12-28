@@ -1,12 +1,12 @@
 from pathlib import Path
 from typing import Protocol
 
+from voiceflow.domain.commands import Command
 from voiceflow.domain.models import (
     CommandResult,
     Document,
     EditingOperation,
-    Intent,
-    ProcessingContext,
+    HistoryEntry,
     Transcript,
 )
 
@@ -14,7 +14,9 @@ from voiceflow.domain.models import (
 class AudioProvider(Protocol):
     def start(self) -> None: ...
 
-    def stop(self) -> bytes: ...
+    def stop(self) -> bytes:
+        """Return mono float32 PCM at 16 kHz."""
+        ...
 
 
 class SpeechProvider(Protocol):
@@ -24,17 +26,31 @@ class SpeechProvider(Protocol):
 class LLMProvider(Protocol):
     def clean_text(self, text: str) -> str: ...
 
-    def classify_intent(self, text: str) -> Intent: ...
+    def parse_command(self, instruction: str) -> Command: ...
 
-    def generate_operation(
-        self, instruction: str, context: ProcessingContext
-    ) -> EditingOperation: ...
+    def transform(self, instruction: str, text: str) -> str:
+        """Rewrite, summarize, or answer a question about text."""
+        ...
 
 
 class DocumentRepository(Protocol):
     def get(self, document_id: str) -> Document: ...
 
     def save(self, document: Document) -> None: ...
+
+
+class HistoryStore(DocumentRepository, Protocol):
+    def record_operation(
+        self,
+        operation: EditingOperation,
+        before: str,
+        after: str,
+        revision_after: int,
+    ) -> None: ...
+
+    def next_history(self, document_id: str, undone: bool) -> HistoryEntry | None: ...
+
+    def set_undone(self, seq: int, undone: bool) -> None: ...
 
 
 class ExternalEditorAdapter(Protocol):
@@ -48,9 +64,9 @@ class ExternalEditorAdapter(Protocol):
 class HistoryService(Protocol):
     def execute(self, operation: EditingOperation) -> CommandResult: ...
 
-    def undo(self) -> bool: ...
+    def undo(self, document_id: str) -> bool: ...
 
-    def redo(self) -> bool: ...
+    def redo(self, document_id: str) -> bool: ...
 
 
 class PathProvider(Protocol):

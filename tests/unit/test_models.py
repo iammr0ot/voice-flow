@@ -1,6 +1,11 @@
 import pytest
 
-from voiceflow.domain.models import Document, EditingOperation, OperationType, Transcript
+from voiceflow.domain.models import (
+    Document,
+    EditingOperation,
+    OperationType,
+    Transcript,
+)
 
 
 def test_transcript_rejects_confidence_outside_unit_interval() -> None:
